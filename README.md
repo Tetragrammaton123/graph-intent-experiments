@@ -5,7 +5,8 @@
 ## Что внутри
 
 - `dialog2graph/` — **вендоренная** копия пакета `dialog2graph` (включая `intent_classification`, `simulation`, и т.д.). Отдельный checkout рядом **не нужен**: после `uv sync` пакет ставится из этого репозитория.
-- `examples/tool_suggest_graph_intents/` — скрипты экспериментов.
+- `examples/tool_suggest_graph_intents/` — скрипты экспериментов и **генерация** датасета диалогов по графу 245.
+- `data/tool_suggest_graph_intents/d245_samples.jsonl` — **закоммиченный** сгенерированный датасет (edge-cover / LLM-парафразы пользователя; тот же пайплайн, что и при локальной генерации). Для оценки ничего докладывать не нужно.
 
 ## Требования
 
@@ -22,13 +23,16 @@ uv sync --extra toolsuggest
 
 Скопируйте `.env.example` в `.env` и укажите `OPENAI_API_KEY` (при необходимости `OPENAI_BASE_URL`).
 
-## Датасет `d245_samples.jsonl`
+## Пересобрать датасет (опционально)
 
-Положите файл в:
+Если нужно заново сгенерировать диалоги под граф 245 (вызовы LLM, долго):
 
-`data/tool_suggest_graph_intents/d245_samples.jsonl`
+```powershell
+$env:HF_DATASETS_OFFLINE="1"; $env:HF_HUB_OFFLINE="1"
+uv run python examples/tool_suggest_graph_intents/generate_dialog_dataset_245.py --out data/tool_suggest_graph_intents/d245_samples.jsonl
+```
 
-(или укажите путь через `--data`). Без файла скрипты оценки по датасету завершатся ошибкой «No samples».
+Дальше скрипты оценки по умолчанию читают этот путь; при необходимости укажите другой файл через `--data`.
 
 ## Запуск (ReAct + tool-suggest, офлайн HF)
 
