@@ -1,0 +1,33 @@
+# Standalone repo for intent-classification experiments (tool-suggest vs LLM vs PydanticAI ReAct).
+# `dialog2graph` is expected as a sibling checkout (see README). For CI/GitHub, point the source to your fork.
+
+[project]
+name = "graph-intent-experiments"
+version = "0.1.0"
+description = "Intent classification on fixed dialog graphs (graph 245, tool-suggest, LLM, PydanticAI)."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "dialog2graph",
+  "python-dotenv>=1.0.0",
+  "datasets>=3.5.0,<4",
+  "langchain-openai>=0.3,<0.4",
+  "pydantic-ai-slim>=1.73.0",
+]
+
+[project.optional-dependencies]
+toolsuggest = [
+  "tool-suggest @ git+https://github.com/DeepPavlov/tool-suggest.git@a22a034267fd2e4db8ccaf8629c7119de43fdaa0",
+  "autointent==0.2.0",
+]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.uv.sources]
+# Sibling checkout of your dialog2graph fork (contains intent_classification, examples’ imports).
+dialog2graph = { path = "../dialog2graph", editable = true }
+
+[tool.uv]
+# Script-only project; do not publish this folder as a wheel.
+package = false
