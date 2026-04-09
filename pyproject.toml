@@ -1,5 +1,9 @@
-# Standalone repo for intent-classification experiments (tool-suggest vs LLM vs PydanticAI ReAct).
-# `dialog2graph` is expected as a sibling checkout (see README). For CI/GitHub, point the source to your fork.
+# Self-contained repo: vendored `dialog2graph` package + experiment scripts.
+# Clone alone; run `uv sync --extra toolsuggest` then scripts under `examples/`.
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [project]
 name = "graph-intent-experiments"
@@ -8,10 +12,28 @@ description = "Intent classification on fixed dialog graphs (graph 245, tool-sug
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
 dependencies = [
-  "dialog2graph",
-  "python-dotenv>=1.0.0",
-  "datasets>=3.5.0,<4",
+  # Vendored `dialog2graph` (see ./dialog2graph/) — runtime deps merged from upstream.
+  "tqdm>=4.66.5",
+  "poethepoet>=0.29.0,<0.30",
+  "pandas>=2.2.3,<3",
+  "colorama>=0.4.6",
+  "networkx>=3.3",
+  "langchain>=0.3.1,<0.4",
   "langchain-openai>=0.3,<0.4",
+  "matplotlib>=3.9.2",
+  "langchain-community>=0.3.1,<0.4",
+  "pydantic>=2.0",
+  "sentence-transformers>=3.4.1,<4",
+  "click>=8.1.8",
+  "pyyaml>=6.0.2",
+  "langchain-chroma>=0.2.2,<0.3",
+  "langchain-huggingface>=0.1.2,<0.2",
+  "accelerate>=1.6.0",
+  "unstructured[md]>=0.17.2,<0.18",
+  "datasets>=3.5.0,<4",
+  "psycopg2-binary>=2.9.10",
+  "python-dotenv>=1.0.0",
+  # Examples (eval_react, pydantic_ai demo).
   "pydantic-ai-slim>=1.73.0",
 ]
 
@@ -21,13 +43,11 @@ toolsuggest = [
   "autointent==0.2.0",
 ]
 
+[project.scripts]
+dialog2graph = "dialog2graph.cli.main:cli"
+
 [tool.hatch.metadata]
 allow-direct-references = true
 
-[tool.uv.sources]
-# Sibling checkout of your dialog2graph fork (contains intent_classification, examples’ imports).
-dialog2graph = { path = "../dialog2graph", editable = true }
-
-[tool.uv]
-# Script-only project; do not publish this folder as a wheel.
-package = false
+[tool.hatch.build.targets.wheel]
+packages = ["dialog2graph"]

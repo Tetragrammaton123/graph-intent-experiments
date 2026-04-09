@@ -625,78 +625,6 @@ wheels = [
 ]
 
 [[package]]
-name = "dialog2graph"
-version = "0.1.1"
-source = { editable = "../dialog2graph" }
-dependencies = [
-    { name = "accelerate" },
-    { name = "click" },
-    { name = "colorama" },
-    { name = "datasets" },
-    { name = "langchain" },
-    { name = "langchain-chroma" },
-    { name = "langchain-community" },
-    { name = "langchain-huggingface" },
-    { name = "langchain-openai" },
-    { name = "matplotlib" },
-    { name = "networkx" },
-    { name = "pandas" },
-    { name = "poethepoet" },
-    { name = "psycopg2-binary" },
-    { name = "pydantic" },
-    { name = "python-dotenv" },
-    { name = "pyyaml" },
-    { name = "sentence-transformers" },
-    { name = "tqdm" },
-    { name = "unstructured", extra = ["md"] },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "accelerate", specifier = ">=1.6.0" },
-    { name = "autointent", marker = "extra == 'toolsuggest'", git = "https://github.com/DeepPavlov/AutoIntent?rev=1124fe4" },
-    { name = "click", specifier = ">=8.1.8" },
-    { name = "colorama", specifier = ">=0.4.6" },
-    { name = "coverage", extras = ["toml"], marker = "extra == 'tests'", specifier = "!=7.3.3,!=7.6.6" },
-    { name = "datasets", specifier = ">=3.5.0,<4" },
-    { name = "deptry", marker = "extra == 'dev'", specifier = ">=0.23.0" },
-    { name = "ipykernel", marker = "extra == 'dev'", specifier = ">=6.29.5" },
-    { name = "jupyter", marker = "extra == 'docs'" },
-    { name = "jupytext", marker = "extra == 'docs'" },
-    { name = "langchain", specifier = ">=0.3.1,<0.4" },
-    { name = "langchain-chroma", specifier = ">=0.2.2,<0.3" },
-    { name = "langchain-community", specifier = ">=0.3.1,<0.4" },
-    { name = "langchain-huggingface", specifier = ">=0.1.2,<0.2" },
-    { name = "langchain-openai", specifier = ">=0.3,<0.4" },
-    { name = "matplotlib", specifier = ">=3.9.2" },
-    { name = "nbsphinx", marker = "extra == 'docs'" },
-    { name = "networkx", specifier = ">=3.3" },
-    { name = "pandas", specifier = ">=2.2.3,<3" },
-    { name = "poethepoet", specifier = ">=0.29.0,<0.30" },
-    { name = "psycopg2-binary", specifier = ">=2.9.10" },
-    { name = "pydantic", specifier = ">=2.0" },
-    { name = "pydata-sphinx-theme", marker = "extra == 'docs'", specifier = ">=0.16.1" },
-    { name = "pytest", marker = "extra == 'tests'" },
-    { name = "pytest-cov", marker = "extra == 'tests'" },
-    { name = "python-dotenv", specifier = ">=1.0.0" },
-    { name = "pyyaml", specifier = ">=6.0.2" },
-    { name = "ruff", marker = "extra == 'lint'" },
-    { name = "sentence-transformers", specifier = ">=3.4.1,<4" },
-    { name = "sphinx", marker = "extra == 'docs'", specifier = ">=8.1.3" },
-    { name = "sphinx-autoapi", marker = "extra == 'docs'" },
-    { name = "sphinx-autodoc-typehints", marker = "extra == 'docs'" },
-    { name = "sphinx-copybutton", marker = "extra == 'docs'", specifier = ">=0.5.2" },
-    { name = "sphinx-favicon", marker = "extra == 'docs'" },
-    { name = "sphinx-gallery", marker = "extra == 'docs'" },
-    { name = "sphinxcontrib-httpdomain", marker = "extra == 'docs'" },
-    { name = "sphinxcontrib-katex", marker = "extra == 'docs'" },
-    { name = "tool-suggest", marker = "extra == 'toolsuggest'", git = "ssh://git@github.com/DeepPavlov/tool-suggest.git?rev=a22a034267fd2e4db8ccaf8629c7119de43fdaa0" },
-    { name = "tqdm", specifier = ">=4.66.5" },
-    { name = "unstructured", extras = ["md"], specifier = ">=0.17.2,<0.18" },
-]
-provides-extras = ["docs", "dev", "lint", "tests", "toolsuggest"]
-
-[[package]]
 name = "dill"
 version = "0.3.8"
 source = { registry = "https://pypi.org/simple" }
@@ -877,13 +805,29 @@ wheels = [
 [[package]]
 name = "graph-intent-experiments"
 version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
+    { name = "accelerate" },
+    { name = "click" },
+    { name = "colorama" },
     { name = "datasets" },
-    { name = "dialog2graph" },
+    { name = "langchain" },
+    { name = "langchain-chroma" },
+    { name = "langchain-community" },
+    { name = "langchain-huggingface" },
     { name = "langchain-openai" },
+    { name = "matplotlib" },
+    { name = "networkx" },
+    { name = "pandas" },
+    { name = "poethepoet" },
+    { name = "psycopg2-binary" },
+    { name = "pydantic" },
     { name = "pydantic-ai-slim" },
     { name = "python-dotenv" },
+    { name = "pyyaml" },
+    { name = "sentence-transformers" },
+    { name = "tqdm" },
+    { name = "unstructured", extra = ["md"] },
 ]
 
 [package.optional-dependencies]
@@ -894,13 +838,29 @@ toolsuggest = [
 
 [package.metadata]
 requires-dist = [
+    { name = "accelerate", specifier = ">=1.6.0" },
     { name = "autointent", marker = "extra == 'toolsuggest'", specifier = "==0.2.0" },
+    { name = "click", specifier = ">=8.1.8" },
+    { name = "colorama", specifier = ">=0.4.6" },
     { name = "datasets", specifier = ">=3.5.0,<4" },
-    { name = "dialog2graph", editable = "../dialog2graph" },
+    { name = "langchain", specifier = ">=0.3.1,<0.4" },
+    { name = "langchain-chroma", specifier = ">=0.2.2,<0.3" },
+    { name = "langchain-community", specifier = ">=0.3.1,<0.4" },
+    { name = "langchain-huggingface", specifier = ">=0.1.2,<0.2" },
     { name = "langchain-openai", specifier = ">=0.3,<0.4" },
+    { name = "matplotlib", specifier = ">=3.9.2" },
+    { name = "networkx", specifier = ">=3.3" },
+    { name = "pandas", specifier = ">=2.2.3,<3" },
+    { name = "poethepoet", specifier = ">=0.29.0,<0.30" },
+    { name = "psycopg2-binary", specifier = ">=2.9.10" },
+    { name = "pydantic", specifier = ">=2.0" },
     { name = "pydantic-ai-slim", specifier = ">=1.73.0" },
     { name = "python-dotenv", specifier = ">=1.0.0" },
+    { name = "pyyaml", specifier = ">=6.0.2" },
+    { name = "sentence-transformers", specifier = ">=3.4.1,<4" },
     { name = "tool-suggest", marker = "extra == 'toolsuggest'", git = "https://github.com/DeepPavlov/tool-suggest.git?rev=a22a034267fd2e4db8ccaf8629c7119de43fdaa0" },
+    { name = "tqdm", specifier = ">=4.66.5" },
+    { name = "unstructured", extras = ["md"], specifier = ">=0.17.2,<0.18" },
 ]
 provides-extras = ["toolsuggest"]
 

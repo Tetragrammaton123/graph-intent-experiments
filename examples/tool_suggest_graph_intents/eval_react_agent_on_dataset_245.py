@@ -45,15 +45,12 @@ Mode = Literal["toolsuggest", "llm"]
 
 
 def _default_dataset_jsonl() -> str:
-    """Prefer this repo’s data/, else sibling ../dialog2graph/data/ (typical layout for review repo)."""
+    """Default dataset path inside this repo (`data/tool_suggest_graph_intents/d245_samples.jsonl`)."""
     here = Path(__file__).resolve().parent
-    review_root = here.parents[2]  # .../graph-intent-experiments
-    sibling = review_root.parent / "dialog2graph" / "data" / "tool_suggest_graph_intents" / "d245_samples.jsonl"
-    local = review_root / "data" / "tool_suggest_graph_intents" / "d245_samples.jsonl"
+    repo_root = here.parents[2]
+    local = repo_root / "data" / "tool_suggest_graph_intents" / "d245_samples.jsonl"
     if local.is_file():
         return str(local)
-    if sibling.is_file():
-        return str(sibling)
     return "data/tool_suggest_graph_intents/d245_samples.jsonl"
 
 
